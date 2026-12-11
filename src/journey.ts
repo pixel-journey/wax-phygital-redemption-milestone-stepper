@@ -26,3 +26,8 @@ export function staticJourney(): StaticJourney {
     ],
   };
 }
+
+/** True when the fixture is offline and holds the six titles. Not a shipment. */
+export function isFixtureOnly(journey: StaticJourney = staticJourney()): boolean {
+  return journey.fromChain === false && journey.assetId === null && journey.milestones.length === 6;
+}
